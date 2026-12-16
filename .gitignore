@@ -1,0 +1,39 @@
+
+
+# NetBeans
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/build/
+/nbproject/Makefile-*.mk
+
+# Compiled Java files
+*.class
+
+# Log files
+*.log
+
+# Temporary files
+*.tmp
+*.temp
+*.swp
+*.swo
+*~
+
+# Java package files
+*.jar
+*.war
+*.ear
+
+# IDE-specific files
+/.idea/
+/.vscode/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# NetBeans cache
+/nbproject/private/
