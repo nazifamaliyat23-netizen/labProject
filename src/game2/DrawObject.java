@@ -13,7 +13,7 @@ public class DrawObject extends JPanel{
     public DrawObject(BufferedImage img, BufferedImage carImg ) {
         this.img = img;
         this.carImg = carImg;
-       
+        setFocusable(true);
         
   
     }
@@ -23,6 +23,10 @@ public class DrawObject extends JPanel{
 
                 int viewW = getWidth();
                 int viewH = getHeight();
+                
+                if (viewW <= 0 || viewH <= 0) {
+                    return;
+                }
 
                 // Clamp camera inside the image bounds so you don't scroll past edges
                 int maxX = Math.max(0, img.getWidth() - viewW);
@@ -31,19 +35,19 @@ public class DrawObject extends JPanel{
                 variables.camY = Math.max(0, Math.min(variables.camY, maxY));
 
                 // Draw only the visible slice [camX..camX+viewW, camY..camY+viewH] onto [0..viewW, 0..viewH]
-                g.drawImage(
-                    img,
-                    0, 0, viewW, viewH,
-                    variables.camX, variables.camY, variables.camX + viewW, variables.camY + viewH,
-                    null
-                );
-                if (carImg != null) {
-                    Graphics2D g2 = (Graphics2D) g.create();
-                    g2.translate(viewW / 2.0, viewH / 2.0);
-                    g2.rotate(variables.angle);
-                    g2.drawImage(carImg, -carImg.getWidth() / 2, -carImg.getHeight() / 2, null);
-                    g2.dispose();
-                }
-                
+                g.drawImage(img,-variables.camX,-variables.camY,
+                null);
+                // Draw car at the center of the screen
+                Graphics2D g2 = (Graphics2D) g.create();
+
+                g2.translate(viewW / 2.0, viewH / 2.0);
+
+                g2.rotate(variables.angle);
+
+                g2.drawImage(carImg,-carImg.getWidth() / 2,-carImg.getHeight() / 2,null);
+
+                g2.dispose();
             }
+                
+            
 }

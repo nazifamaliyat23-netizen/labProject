@@ -17,6 +17,15 @@ public class game2 {
         
         final BufferedImage img = Assets.load("track.png");
         final BufferedImage carImg = Assets.load("car.png");
+        
+        // Check images
+        if (img == null || carImg == null) {
+            System.out.println("Images could not be loaded!");
+            return;
+        }
+
+        // Initialize track collision detection
+        gameLogic.initializeTrack(img, carImg);
 
         
         DrawObject gamebg = new DrawObject(img,carImg);
@@ -60,15 +69,52 @@ public class game2 {
         
         int speed = 6;
         Timer gameLoop = new Timer(16, e -> {
-            gameLogic.gameUpdate(pressedKeys, speed);
+            gameLogic.gameUpdate(pressedKeys, speed,gamebg.getWidth(),gamebg.getHeight());
             System.out.println("camx=" +variables.camX);
             System.out.println("camy=" +variables.camY);
             gamebg.repaint();
+            
+            if (gameLogic.gameOver) {
+                ((Timer) e.getSource()).stop();
+            }
         });
-        gameLoop.start();
-        
+        frame.setLocationRelativeTo(null);
+
         frame.setVisible(true);
+
+
+        // Get actual game panel dimensions
+        int viewW = gamebg.getWidth();
+        int viewH = gamebg.getHeight();
+
+
+       // Calculate starting position relative to actual image size
+        int startX = (int) (img.getWidth() * 0.315);
+        int startY = (int) (img.getHeight() * 0.257);
+
+
+        // Position camera
+        variables.camX = startX - viewW / 2;
+        variables.camY = startY - viewH / 2;
+
+
+        // Initial direction
+        variables.angle = 0;
+
+
+        // Reset game
+        gameLogic.gameOver = false;
+
+
+        // Display initial screen
+        gamebg.repaint();
+
+
+        // Start game
+        gameLoop.start();
+
+
     }   
         
-}  
+} 
     
